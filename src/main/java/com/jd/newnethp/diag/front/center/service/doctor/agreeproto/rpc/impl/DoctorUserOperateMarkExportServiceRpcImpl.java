@@ -1,0 +1,61 @@
+package com.jd.newnethp.diag.front.center.service.doctor.agreeproto.rpc.impl;
+
+import com.jd.medicine.b2c.base.export.domain.Result;
+import com.jd.medicine.base.common.exception.BusinessErrorCode;
+import com.jd.medicine.base.common.util.JsonUtil;
+import com.jd.newnethp.diag.front.center.service.doctor.agreeproto.rpc.DoctorUserOperateMarkExportServiceRpc;
+import com.jd.newnethp.diag.review.center.export.dto.UserOperateMarkDTO;
+import com.jd.newnethp.diag.review.center.export.service.UserOperateMarkExport;
+import com.jd.ump.annotation.JProEnum;
+import com.jd.ump.annotation.JProfiler;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+/**
+ * rpc层调用依赖
+ *
+ * @author wangyongpeng11
+ * @date 2020-01-07 11:42
+ */
+@Service
+public class DoctorUserOperateMarkExportServiceRpcImpl implements DoctorUserOperateMarkExportServiceRpc {
+    /** logger */
+    private Logger logger = LoggerFactory.getLogger(getClass());
+
+    @Autowired
+    private UserOperateMarkExport userOperateMarkExport;
+
+    @Override
+    @JProfiler(jKey = "com.jd.newnethp.diag.front.center.service.doctor.agreeproto.rpc.impl.DoctorUserOperateMarkExportServiceRpcImpl.isRead", mState = {JProEnum.TP, JProEnum.FunctionError})
+    public Boolean isRead(UserOperateMarkDTO userOperateMarkDTO) {
+        logger.info("DoctorUserOperateMarkExportServiceRpcImpl-->isRead before rcp call| userOperateMarkDTO={}", userOperateMarkDTO);
+        Boolean result ;
+        // 直接远程rpc调用外部服务实现
+        Result<Boolean> isRead = userOperateMarkExport.isRead(userOperateMarkDTO);
+        logger.info("DoctorUserOperateMarkExportServiceRpcImpl-->isRead after rcp call| isRead={}", JsonUtil.toJSONString(isRead));
+        if (isRead != null && BusinessErrorCode.SUCCESS.getCode().equals(isRead.getCode()) && isRead.getData() != null){
+            result = isRead.getData();
+        }else {
+            result = false;
+        }
+        return result;
+    }
+
+    @Override
+    @JProfiler(jKey = "com.jd.newnethp.diag.front.center.service.common.rpc.impl.ReadTagExportServiceRpcImpl.markRead", mState = {JProEnum.TP, JProEnum.FunctionError})
+    public Boolean markRead(UserOperateMarkDTO userOperateMarkDTO) {
+        logger.info("DoctorUserOperateMarkExportServiceRpcImpl-->markRead before rcp call| readProtocolDTO={}", JsonUtil.toJSONString(userOperateMarkDTO));
+        Boolean result ;
+        // 直接远程rpc调用外部服务实现
+        Result<Boolean> isAgree = userOperateMarkExport.markRead(userOperateMarkDTO);
+        logger.info("DoctorUserOperateMarkExportServiceRpcImpl-->markRead after rcp call| isAgree={}", JsonUtil.toJSONString(isAgree));
+        if (isAgree != null && BusinessErrorCode.SUCCESS.getCode().equals(isAgree.getCode()) && isAgree.getData() != null){
+            result = isAgree.getData();
+        }else {
+            result = false;
+        }
+        return result;
+    }
+}

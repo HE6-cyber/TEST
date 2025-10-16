@@ -1,0 +1,200 @@
+[
+  [
+    {
+      "functionId": "SubmitOrderCardQueryPlusScript",
+      "desc": "提单卡查询plus",
+      "output":[
+        {
+          "key": "plusBeneficial",
+          "desc": "输出plus权益对象",
+          "type": "com.jd.medicine.settlement.purse.export.dto.UserBeneficialDTO"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryJdDoctorHavaCapabilityScript",
+      "desc": "提单卡查询京医服务是否有空闲医生",
+      "output":[
+        {
+          "key": "havaIdleDoctor",
+          "desc": "输出是否有空闲医生",
+          "type": "Boolean"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryVirtualDoctor11Script",
+      "desc": "提单卡查询虚拟医生类型为11的医生信息及其sku",
+      "output":[
+        {
+          "key": "virtualDoctorType11",
+          "desc": "输出虚拟医生",
+          "type": "com.jd.pop.nethp.base.export.dto.DoctorDiagDTO"
+        },
+        {
+          "key": "virtualSkuMap11",
+          "desc": "输出虚拟医生服务 ，key:serviceType_businessType_sceneCode",
+          "type": "Map<String,com.jd.pop.nethp.base.export.dto.DoctorSKUDTO>"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryVirtualDoctor61Script",
+      "desc": "提单卡查询虚拟医生类型为61的医生信息及其sku",
+      "output":[
+        {
+          "key": "virtualDoctorType61",
+          "desc": "输出虚拟医生",
+          "type": "com.jd.pop.nethp.base.export.dto.DoctorDiagDTO"
+        },
+        {
+          "key": "virtualSkuMap61",
+          "desc": "输出虚拟医生服务 ，key:serviceType_businessType_sceneCode",
+          "type": "Map<String,com.jd.pop.nethp.base.export.dto.DoctorSKUDTO>"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryPatientInfoScript",
+      "desc": "提单卡查询患者档案信息",
+      "output":[
+        {
+          "key": "patientInfo",
+          "desc": "输出患者档案",
+          "type": "com.jd.pop.patient.client.domain.patient.dto.PatientBaseInfoDTO"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "functionId": "SubmitOrderCardQueryRecommendDoctorScript",
+      "desc": "查询推荐医生服务",
+      "dependenciesFunction":["SubmitOrderCardQueryPatientInfoScript"],
+      "output":[
+        {
+          "key": "recommendDoctor",
+          "desc": "输出推荐医生服务 key：字段名 value字段值 doctorId,tenantId",
+          "type": "Map<String,Object>"
+        },
+        {
+          "key": "recommendDiseaseDomain",
+          "desc": "输出推荐医生疾病方向-主诉影响 key：字段名 value字段值 diseaseDomainId,diseaseDomainName",
+          "type": "Map<String,Object>"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryFastDiagExtraPriceScript",
+      "desc": "查询极速虚拟医生相关平台服务费",
+      "dependenciesFunction": ["SubmitOrderCardQueryPlusScript"],
+      "output": [
+        {
+          "key": "fastDiagExtraPriceMap",
+          "desc": "输出医生接诊量信息 key:费用场景 ",
+          "type": "Map<String,com.jd.newnethp.diag.front.center.service.patient.submitorderscard.dto.FrontNethpPlatformDiagFeeDTO>"
+        }
+      ],
+      "extConfig": {
+        "queryParamList": [
+          {
+            "extraType": "fullJob",
+            "feeType": "platformFee"
+          },
+          {
+            "extraType": "fastImage",
+            "feeType": "platformFee"
+          }
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "functionId": "SubmitOrderCardQueryDoctorInfoScript",
+      "desc": "查询推荐医生及其服务信息",
+      "dependenciesFunction":["SubmitOrderCardQueryRecommendDoctorScript"],
+      "output":[
+        {
+          "key": "doctorInfo",
+          "desc": "输出医生及服务",
+          "type": "com.jdh.nethp.doctor.base.client.dto.doctorinfo.detail.NethpDoctorCombinedDTO"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryDoctorTagScript",
+      "desc": "查询推荐医生标签",
+      "dependenciesFunction":["SubmitOrderCardQueryRecommendDoctorScript"],
+      "output":[
+        {
+          "key": "doctorInfoTags",
+          "desc": "输出医生标签信息",
+          "type": "List<com.jdh.nethp.doctor.base.client.dto.EntityTagRelationDTO>"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryDoctorPracticeAchievementScript",
+      "desc": "查询医生接诊量",
+      "dependenciesFunction":["SubmitOrderCardQueryRecommendDoctorScript"],
+      "output":[
+        {
+          "key": "doctorAcceptsTotalNum",
+          "desc": "输出医生接诊量信息",
+          "type": "com.jdh.nethp.doctor.base.client.dto.doctorinfo.DoctorPracticeAchievementClientDTO"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryDirectedDoctorExtraPriceScript",
+      "desc": "查询推荐的定向医生的平台服务费",
+      "dependenciesFunction":["SubmitOrderCardQueryPlusScript","SubmitOrderCardQueryRecommendDoctorScript"],
+      "output":[
+        {
+          "key": "directedDoctorExtraPrice",
+          "desc": "输出推荐的定向医生的平台服务费信息",
+          "type": "com.jd.newnethp.diag.front.center.service.patient.submitorderscard.dto.FrontNethpPlatformDiagFeeDTO"
+        }
+      ]
+    },
+    {
+      "functionId": "SubmitOrderCardQueryFastDiagDiscountPriceScript",
+      "desc": "查询极速相关的优惠金额",
+      "dependenciesFunction":["SubmitOrderCardQueryPlusScript","SubmitOrderCardQueryPatientInfoScript","SubmitOrderCardQueryFastDiagExtraPriceScript"],
+      "output":[
+        {
+          "key": "fastDiagDiscountPriceMap",
+          "desc": "输出极速相关的优惠金额",
+          "type": "Map<String, com.jd.newnethp.diag.front.center.service.patient.submitorderscard.dto.FrontNethpDiscountDiagFeeDTO>"
+        }
+      ],
+      "extConfig": {
+        "queryParamMappingList":[
+          {
+            "sceneType":"fullJob",
+            "extraType":"fullJob"
+          },
+          {
+            "sceneType":"fastImage",
+            "extraType":"fastImage"
+          }
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "functionId": "SubmitOrderCardQueryDirectedDoctorDiscountPriceScript",
+      "desc": "查询推荐出来的医生的优惠价",
+      "dependenciesFunction":["SubmitOrderCardQueryPlusScript","SubmitOrderCardQueryPatientInfoScript","SubmitOrderCardQueryDirectedDoctorExtraPriceScript"],
+      "output":[
+        {
+          "key": "directedDoctorDiscountPrice",
+          "desc": "输出推荐医生优惠价",
+          "type": "Map<String, com.jd.newnethp.diag.front.center.service.patient.submitorderscard.dto.FrontNethpDiscountDiagFeeDTO>"
+        }
+      ]
+    }
+  ]
+]
